@@ -1,0 +1,59 @@
+<view class="page profile">
+  <view class="profile-card">
+    <view class="profile-avatar">我</view>
+    <view>
+      <view class="profile-name">微信用户</view>
+      <view class="profile-sub">完善能力资料，找到更匹配的岩友</view>
+    </view>
+  </view>
+
+  <view class="ability card">
+    <view class="ability-head">
+      <view class="section-title">我的攀岩名片</view>
+      <view class="edit" bindtap="editProfile">编辑</view>
+    </view>
+    <view class="ability-grid">
+      <view class="ability-item">
+        <text class="ability-label">常爬类型</text>
+        <text class="ability-value">{{profile.climbType}}</text>
+      </view>
+      <view class="ability-item">
+        <text class="ability-label">当前难度</text>
+        <text class="ability-value">{{profile.grade}}</text>
+      </view>
+      <view class="ability-item full">
+        <text class="ability-label">保护能力</text>
+        <text class="ability-value">{{profile.belayLevel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'mine' ? 'active' : ''}}" data-tab="mine" bindtap="switchTab">我的发布 {{minePosts.length}}</view>
+    <view class="tab {{activeTab === 'joined' ? 'active' : ''}}" data-tab="joined" bindtap="switchTab">组队申请 {{joinedPosts.length}}</view>
+  </view>
+
+  <view wx:if="{{displayPosts.length}}">
+    <view class="mini-card card" wx:for="{{displayPosts}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="mini-top">
+        <view class="mini-date">{{item.dateLabel}} · {{item.time}}</view>
+        <view class="mini-type">{{item.climbType}}</view>
+      </view>
+      <view class="mini-gym">{{item.gym}}</view>
+      <view class="mini-foot">
+        <text>{{item.grade}}</text>
+        <text class="status">{{activeTab === 'mine' ? '已发布' : '等待对方确认'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty card">
+    <view class="empty-title">{{activeTab === 'mine' ? '还没有发布约攀' : '还没有组队申请'}}</view>
+    <view class="muted">{{activeTab === 'mine' ? '定个时间，发起你的第一次约攀。' : '去广场看看谁和你的计划合拍。'}}</view>
+    <button class="empty-button" bindtap="handleEmptyAction">
+      {{activeTab === 'mine' ? '发布约攀' : '去找岩友'}}
+    </button>
+  </view>
+
+  <view class="safety-link" bindtap="showSafety">攀岩安全与平台规则</view>
+</view>

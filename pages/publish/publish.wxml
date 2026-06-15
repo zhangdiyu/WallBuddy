@@ -1,0 +1,94 @@
+<view class="page publish">
+  <view class="intro">
+    <view class="intro-title">发起一次约攀</view>
+    <view class="intro-copy">把时间、能力和预期说清楚，更容易遇到合拍又靠谱的岩友。</view>
+  </view>
+
+  <view class="mode-switch">
+    <view class="mode {{form.paidBelay ? '' : 'active'}}" data-paid="{{false}}" bindtap="setMode">
+      <text class="mode-title">找搭子</text>
+      <text class="mode-copy">互相保护，一起训练</text>
+    </view>
+    <view class="mode {{form.paidBelay ? 'active paid' : ''}}" data-paid="{{true}}" bindtap="setMode">
+      <text class="mode-title">提供收费保护</text>
+      <text class="mode-copy">明确资质与收费标准</text>
+    </view>
+  </view>
+
+  <view class="form-card card">
+    <view class="field-group">
+      <view class="label">约攀类型</view>
+      <view class="choice-row">
+        <view class="choice {{form.climbType === '顶绳' ? 'selected' : ''}}" data-value="顶绳" bindtap="selectType">顶绳</view>
+        <view class="choice {{form.climbType === '先锋' ? 'selected' : ''}}" data-value="先锋" bindtap="selectType">先锋</view>
+      </view>
+    </view>
+
+    <view class="field-grid">
+      <view class="field-group half">
+        <view class="label">日期</view>
+        <picker mode="date" value="{{form.date}}" start="{{today}}" bindchange="onDateChange">
+          <view class="input-like {{form.date ? '' : 'placeholder'}}">{{form.date || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="field-group half">
+        <view class="label">时间</view>
+        <picker mode="time" value="{{form.time}}" bindchange="onTimeChange">
+          <view class="input-like {{form.time ? '' : 'placeholder'}}">{{form.time || '选择时间'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field-group">
+      <view class="label">城市</view>
+      <picker mode="selector" range="{{cityOptions}}" value="{{cityIndex}}" bindchange="onCityChange">
+        <view class="input-like">{{cityOptions[cityIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field-group">
+      <view class="label">攀岩馆 / 岩场</view>
+      <input class="text-input" value="{{form.gym}}" placeholder="例如：香蕉攀岩馆·徐汇店" bindinput="onGymInput" />
+    </view>
+
+    <view class="field-group">
+      <view class="label">你的攀爬难度</view>
+      <input class="text-input" value="{{form.grade}}" placeholder="例如：5.10a - 5.11a" bindinput="onGradeInput" />
+    </view>
+
+    <view class="field-group">
+      <view class="label">保护能力</view>
+      <picker mode="selector" range="{{belayOptions}}" value="{{belayIndex}}" bindchange="onBelayChange">
+        <view class="input-like">{{belayOptions[belayIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field-group">
+      <view class="label">{{form.paidBelay ? '服务说明' : '希望找几位搭子'}}</view>
+      <input class="text-input" value="{{form.partnerNeed}}" placeholder="{{form.paidBelay ? '例如：提供先锋保护' : '例如：找 1 位搭子'}}" bindinput="onNeedInput" />
+    </view>
+
+    <view wx:if="{{form.paidBelay}}" class="field-group paid-field">
+      <view class="label">收费标准</view>
+      <input class="text-input" value="{{form.price}}" placeholder="例如：80 元/小时" bindinput="onPriceInput" />
+      <view class="field-tip">请写明是否包含门票、装备或教学费用。</view>
+    </view>
+
+    <view class="field-group">
+      <view class="label">补充说明</view>
+      <textarea class="textarea" value="{{form.note}}" maxlength="200" placeholder="训练目标、体重差偏好、保护习惯、集合方式等" bindinput="onNoteInput"></textarea>
+      <view class="counter">{{form.note.length}}/200</view>
+    </view>
+  </view>
+
+  <view wx:if="{{form.paidBelay}}" class="safety card">
+    <view class="safety-title">收费保护发布须知</view>
+    <view class="safety-copy">请确保具备场馆认可的保护能力或相关认证。平台仅提供信息撮合，不替代现场伙伴检查、场馆审核与个人安全判断。</view>
+    <view class="agree-row" bindtap="toggleAgreement">
+      <view class="checkbox {{agreed ? 'checked' : ''}}">{{agreed ? '✓' : ''}}</view>
+      <text>我已阅读并承诺如实填写能力与收费信息</text>
+    </view>
+  </view>
+
+  <button class="primary-button submit" disabled="{{!canSubmit}}" bindtap="submitPost">发布到约攀广场</button>
+</view>

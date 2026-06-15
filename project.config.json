@@ -1,0 +1,18 @@
+{
+  "description": "WallBuddy 岩友微信小程序",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "useCompilerPlugins": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "WallBuddy",
+  "miniprogramRoot": "./"
+}

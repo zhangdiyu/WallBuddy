@@ -1,0 +1,61 @@
+<view wx:if="{{post}}" class="page detail">
+  <view class="detail-hero">
+    <view class="hero-top">
+      <view class="avatar">{{post.avatarText}}</view>
+      <view class="author-wrap">
+        <view class="author">{{post.author}}</view>
+        <view class="created">{{post.createdAt}} 发布</view>
+      </view>
+      <view class="type-badge {{post.climbType === '先锋' ? 'lead' : ''}}">{{post.climbType}}</view>
+    </view>
+    <view class="big-date">{{post.dateLabel}}</view>
+    <view class="big-time">{{post.time}} 集合</view>
+  </view>
+
+  <view class="location card">
+    <view class="icon-box">⌖</view>
+    <view class="location-copy">
+      <view class="gym">{{post.gym}}</view>
+      <view class="muted">{{post.city}} · 请组队后确认具体集合点</view>
+    </view>
+  </view>
+
+  <view class="info-card card">
+    <view class="section-title">能力与需求</view>
+    <view class="info-row">
+      <text class="info-label">攀爬难度</text>
+      <text class="info-value">{{post.grade}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">保护能力</text>
+      <text class="info-value">{{post.belayLevel}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">组队需求</text>
+      <text class="info-value">{{post.partnerNeed}}</text>
+    </view>
+    <view wx:if="{{post.paidBelay}}" class="info-row price-row">
+      <text class="info-label">收费标准</text>
+      <text class="info-value price">{{post.price}}</text>
+    </view>
+  </view>
+
+  <view class="note-card card">
+    <view class="section-title">想说的话</view>
+    <view class="note">{{post.note || '发布者没有补充说明。'}}</view>
+  </view>
+
+  <view class="check-card card">
+    <view class="check-title">上墙前，再做一次伙伴检查</view>
+    <view class="check-copy">安全带、绳结、主锁、保护器、绳尾。收费保护也不代表平台认证，请自行核验能力与资质。</view>
+  </view>
+
+  <view class="bottom-space"></view>
+  <view class="action-bar">
+    <button class="secondary-button" open-type="share">转发</button>
+    <button wx:if="{{!post.mine}}" class="primary-button join-button {{post.joined ? 'joined' : ''}}" bindtap="toggleJoin">
+      {{post.joined ? '已申请组队' : '申请组队'}}
+    </button>
+    <button wx:else class="primary-button join-button" bindtap="deletePost">删除发布</button>
+  </view>
+</view>

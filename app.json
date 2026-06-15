@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/publish/publish",
+    "pages/profile/profile",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "岩友",
+    "navigationBarBackgroundColor": "#f5f3ed",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f3ed",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7a7a72",
+    "selectedColor": "#e05a33",
+    "backgroundColor": "#fffdf8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "约攀"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "发布"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

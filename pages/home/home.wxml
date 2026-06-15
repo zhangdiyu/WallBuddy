@@ -1,0 +1,83 @@
+<view class="page home">
+  <view class="hero">
+    <view class="eyebrow">WALLBUDDY</view>
+    <view class="hero-title">今天，一起上墙</view>
+    <view class="hero-copy">找到时间合适、能力匹配、重视安全的攀岩搭子。</view>
+    <view class="hero-stats">
+      <view>
+        <text class="stat-number">{{posts.length}}</text>
+        <text class="stat-label">近期约攀</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view>
+        <text class="stat-number">{{cityCount}}</text>
+        <text class="stat-label">覆盖城市</text>
+      </view>
+      <view class="hero-mark">岩</view>
+    </view>
+  </view>
+
+  <view class="filter-card card">
+    <view class="filter-top">
+      <view class="section-title">筛选岩友</view>
+      <view class="reset" bindtap="resetFilters">重置</view>
+    </view>
+    <view class="filter-row">
+      <picker mode="selector" range="{{cityOptions}}" value="{{cityIndex}}" bindchange="onCityChange">
+        <view class="filter-item">{{cityOptions[cityIndex]}}⌄</view>
+      </picker>
+      <picker mode="selector" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="filter-item">{{typeOptions[typeIndex]}}⌄</view>
+      </picker>
+      <picker mode="date" value="{{filterDate}}" start="2026-06-15" bindchange="onDateChange">
+        <view class="filter-item {{filterDate ? 'active' : ''}}">{{filterDate || '选择日期'}}⌄</view>
+      </picker>
+    </view>
+    <view class="filter-row second">
+      <picker mode="selector" range="{{gradeOptions}}" value="{{gradeIndex}}" bindchange="onGradeChange">
+        <view class="filter-item wide">{{gradeOptions[gradeIndex]}}⌄</view>
+      </picker>
+      <view class="paid-toggle {{paidOnly ? 'selected' : ''}}" bindtap="togglePaid">收费保护</view>
+    </view>
+  </view>
+
+  <view class="list-header">
+    <view class="section-title">近期约攀</view>
+    <view class="result-count">{{filteredPosts.length}} 条</view>
+  </view>
+
+  <view wx:if="{{filteredPosts.length}}">
+    <view class="post-card card" wx:for="{{filteredPosts}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="post-head">
+        <view class="avatar">{{item.avatarText}}</view>
+        <view class="author-wrap">
+          <view class="author">{{item.author}}</view>
+          <view class="created">{{item.createdAt}}</view>
+        </view>
+        <view class="type-badge {{item.climbType === '先锋' ? 'lead' : ''}}">{{item.climbType}}</view>
+      </view>
+      <view class="date-line">
+        <text>{{item.dateLabel}}</text>
+        <text class="dot">·</text>
+        <text>{{item.time}}</text>
+      </view>
+      <view class="gym">{{item.gym}}</view>
+      <view class="meta-row">
+        <view class="pill accent">{{item.grade}}</view>
+        <view class="pill">{{item.belayLevel}}</view>
+      </view>
+      <view class="post-foot">
+        <view class="need">{{item.partnerNeed}}</view>
+        <view wx:if="{{item.paidBelay}}" class="price">¥ {{item.price}}</view>
+        <view wx:else class="detail-link">查看详情 →</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty card">
+    <view class="empty-mark">△</view>
+    <view class="empty-title">暂时没有符合条件的约攀</view>
+    <view class="muted">换个日期或难度看看，也可以自己发起一场。</view>
+    <button class="empty-button" bindtap="goPublish">发布约攀</button>
+  </view>
+</view>
