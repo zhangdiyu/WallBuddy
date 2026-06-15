@@ -1,0 +1,54 @@
+.safety-page { padding-top: 18rpx; }
+
+.head { padding: 14rpx 6rpx 26rpx; }
+.head-title { font-size: 50rpx; font-weight: 800; color: #1f2620; }
+.head-sub { margin-top: 12rpx; color: #777970; font-size: 25rpx; line-height: 1.7; }
+
+.rule {
+  display: flex;
+  gap: 22rpx;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+  padding: 28rpx;
+}
+
+.rule-num {
+  flex: 0 0 80rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #26352d 0%, #38503f 100%);
+  color: #f1a27f;
+  font-size: 28rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.rule-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #1f2620;
+  letter-spacing: 0.5rpx;
+}
+
+.rule-copy {
+  margin-top: 12rpx;
+  color: #4a4d44;
+  font-size: 24rpx;
+  line-height: 1.85;
+}
+
+.reminder {
+  margin: 30rpx 8rpx 10rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 22rpx;
+  background: #fff7f2;
+  border: 2rpx solid #f0c7b5;
+  color: #a94327;
+  font-size: 23rpx;
+  line-height: 1.8;
+  text-align: center;
+}

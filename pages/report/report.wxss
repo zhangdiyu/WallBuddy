@@ -1,0 +1,103 @@
+.report { padding-top: 18rpx; }
+
+.head { padding: 14rpx 6rpx 26rpx; }
+.head-title { font-size: 50rpx; font-weight: 800; color: #1f2620; }
+.head-sub { margin-top: 12rpx; color: #777970; font-size: 25rpx; line-height: 1.7; }
+
+.reasons {
+  padding: 8rpx 26rpx;
+}
+
+.reason {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 4rpx;
+  border-bottom: 2rpx dashed #efeadc;
+}
+
+.reason:last-child { border-bottom: none; }
+
+.reason-mark {
+  width: 36rpx;
+  height: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2rpx solid #c8c5b8;
+  color: transparent;
+  font-size: 22rpx;
+}
+
+.reason.on .reason-mark {
+  border-color: #c84d29;
+  background: #c84d29;
+  color: #ffffff;
+}
+
+.reason-label {
+  margin-left: 18rpx;
+  font-size: 26rpx;
+  color: #2a2e27;
+  font-weight: 600;
+}
+
+.reason.on .reason-label {
+  color: #a13d21;
+  font-weight: 800;
+}
+
+.desc {
+  padding: 26rpx;
+  margin-top: 18rpx;
+}
+
+.label {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #2a2e27;
+}
+
+.optional {
+  margin-left: 8rpx;
+  color: #aaa9a2;
+  font-size: 21rpx;
+  font-weight: 500;
+}
+
+.textarea {
+  width: 100%;
+  height: 220rpx;
+  margin-top: 14rpx;
+  padding: 22rpx;
+  border: 2rpx solid #e5e2d9;
+  border-radius: 18rpx;
+  background: #fbf8ef;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.counter {
+  margin-top: 8rpx;
+  color: #aaa9a2;
+  font-size: 20rpx;
+  text-align: right;
+}
+
+.err-banner {
+  margin-top: 18rpx;
+  padding: 14rpx 22rpx;
+  border-radius: 16rpx;
+  background: #fbe5db;
+  color: #a13d21;
+  font-size: 23rpx;
+}
+
+.submit { margin-top: 26rpx; }
+
+.footnote {
+  margin-top: 20rpx;
+  color: #aaa9a2;
+  font-size: 21rpx;
+  text-align: center;
+}

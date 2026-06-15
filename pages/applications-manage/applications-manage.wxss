@@ -1,0 +1,119 @@
+.manage { padding-top: 18rpx; }
+
+.summary {
+  padding: 28rpx;
+}
+
+.summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-eyebrow { margin: 0; }
+
+.summary-title {
+  margin-top: 14rpx;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #1f2620;
+}
+
+.summary-gym {
+  margin-top: 8rpx;
+  color: #4a4d44;
+  font-size: 25rpx;
+}
+
+.summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.applicants-title {
+  margin: 36rpx 4rpx 18rpx;
+}
+
+.applicant {
+  margin-bottom: 18rpx;
+  padding: 26rpx;
+}
+
+.applicant-head {
+  display: flex;
+  align-items: center;
+}
+
+.applicant-meta {
+  flex: 1;
+  margin-left: 16rpx;
+  min-width: 0;
+}
+
+.nickname {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #1f2620;
+}
+
+.small {
+  font-size: 21rpx;
+}
+
+.applicant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.applicant-msg {
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f7f3e8;
+  color: #4a4d44;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.applicant-msg .quote {
+  margin-right: 6rpx;
+  color: #c84d29;
+  font-size: 30rpx;
+  font-weight: 800;
+  vertical-align: top;
+}
+
+.applicant-actions {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.applicant-actions button {
+  flex: 1;
+  height: 80rpx;
+  font-size: 26rpx;
+  line-height: 80rpx;
+}
+
+.applicant-actions .subtle-button {
+  flex: 0 0 200rpx;
+}
+
+.hint {
+  margin-top: 22rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 16rpx;
+  background: #ece9df;
+  color: #5d6058;
+  font-size: 23rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hint.accepted { background: #dee9df; color: #305a3f; }
+.hint.rejected { background: #f3dfd7; color: #8c4528; }

@@ -1,0 +1,12 @@
+# 微信开发者工具本地配置
+project.private.config.json
+
+# 云函数依赖
+cloudfunctions/**/node_modules/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

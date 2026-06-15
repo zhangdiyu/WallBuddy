@@ -1,149 +1,192 @@
-function getToday() {
-  const date = new Date()
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
+const postsService = require('../../services/posts')
+const { showError } = require('../../services/cloud')
+const { CITIES, CLIMB_TYPES, BELAY_LEVELS, GRADE_OPTIONS, PARTNER_COUNT_OPTIONS } = require('../../utils/constants')
+const { todayShanghai } = require('../../utils/time')
+const { validatePostForm } = require('../../utils/validators')
 
 Page({
   data: {
-    today: getToday(),
-    cityOptions: ['上海', '杭州', '北京', '深圳', '广州', '成都'],
+    today: todayShanghai(),
+    cities: CITIES,
     cityIndex: 0,
-    belayOptions: ['保护能力待学习', '可保护，需要复核', '熟练，可互保', '熟练，可提供保护'],
+    climbTypes: CLIMB_TYPES,
+    belayOptions: BELAY_LEVELS,
     belayIndex: 2,
-    agreed: false,
+    gradeOptions: GRADE_OPTIONS,
+    gradeMinIndex: 3,  // 5.10a
+    gradeMaxIndex: 6,  // 5.10d
+    partnerOptions: PARTNER_COUNT_OPTIONS,
+    partnerIndex: 0,
+    submitting: false,
     canSubmit: false,
+    agreed: false,
+    errors: {},
+    // 与 form.climbTypes 同步的字典：{ top_rope: true, lead: false }
+    // WXML 不支持 Array.indexOf()，用字典取值显示选中态
+    climbTypeMap: { top_rope: true, lead: false },
     form: {
-      paidBelay: false,
-      climbType: '顶绳',
-      date: '',
-      time: '',
-      city: '上海',
-      gym: '',
-      grade: '',
-      belayLevel: '熟练，可互保',
-      partnerNeed: '',
-      price: '',
+      mode: 'partner',
+      climbTypes: ['top_rope'],
+      eventDate: '',
+      eventTime: '',
+      cityCode: 'shanghai',
+      cityName: '上海',
+      gymName: '',
+      belayLevel: 'mutual',
+      partnerCount: 1,
+      priceAmount: '',
+      priceDescription: '',
+      belayDeclaration: '',
       note: ''
     }
   },
 
-  setMode(event) {
-    const paidBelay = event.currentTarget.dataset.paid === true || event.currentTarget.dataset.paid === 'true'
+  setMode(e) {
+    const mode = e.currentTarget.dataset.mode
     this.setData({
-      'form.paidBelay': paidBelay,
-      'form.partnerNeed': '',
-      'form.price': '',
+      'form.mode': mode,
       agreed: false
     }, () => this.validate())
   },
 
-  selectType(event) {
-    this.setData({ 'form.climbType': event.currentTarget.dataset.value })
-  },
-
-  onDateChange(event) {
-    this.setData({ 'form.date': event.detail.value }, () => this.validate())
-  },
-
-  onTimeChange(event) {
-    this.setData({ 'form.time': event.detail.value }, () => this.validate())
-  },
-
-  onCityChange(event) {
-    const cityIndex = Number(event.detail.value)
+  selectClimbType(e) {
+    const value = e.currentTarget.dataset.value
+    const list = this.data.form.climbTypes.slice()
+    const idx = list.indexOf(value)
+    if (idx >= 0) {
+      // 至少保留一个
+      if (list.length > 1) list.splice(idx, 1)
+    } else {
+      list.push(value)
+    }
+    const map = { top_rope: false, lead: false }
+    list.forEach(v => { map[v] = true })
     this.setData({
-      cityIndex,
-      'form.city': this.data.cityOptions[cityIndex]
+      'form.climbTypes': list,
+      climbTypeMap: map
+    }, () => this.validate())
+  },
+
+  onDateChange(e) {
+    this.setData({ 'form.eventDate': e.detail.value }, () => this.validate())
+  },
+  onTimeChange(e) {
+    this.setData({ 'form.eventTime': e.detail.value }, () => this.validate())
+  },
+  onCityChange(e) {
+    const idx = Number(e.detail.value)
+    const city = this.data.cities[idx]
+    this.setData({
+      cityIndex: idx,
+      'form.cityCode': city.code,
+      'form.cityName': city.name
     })
   },
-
-  onBelayChange(event) {
-    const belayIndex = Number(event.detail.value)
-    this.setData({
-      belayIndex,
-      'form.belayLevel': this.data.belayOptions[belayIndex]
-    })
+  onBelayChange(e) {
+    const idx = Number(e.detail.value)
+    this.setData({ belayIndex: idx, 'form.belayLevel': this.data.belayOptions[idx].value })
   },
-
-  onGymInput(event) {
-    this.setData({ 'form.gym': event.detail.value }, () => this.validate())
+  onPartnerChange(e) {
+    const idx = Number(e.detail.value)
+    this.setData({ partnerIndex: idx, 'form.partnerCount': this.data.partnerOptions[idx] }, () => this.validate())
   },
-
-  onGradeInput(event) {
-    this.setData({ 'form.grade': event.detail.value }, () => this.validate())
+  onGradeMinChange(e) {
+    const idx = Number(e.detail.value)
+    const next = { gradeMinIndex: idx }
+    if (idx > this.data.gradeMaxIndex) next.gradeMaxIndex = idx
+    this.setData(next, () => this.validate())
   },
-
-  onNeedInput(event) {
-    this.setData({ 'form.partnerNeed': event.detail.value }, () => this.validate())
+  onGradeMaxChange(e) {
+    const idx = Number(e.detail.value)
+    const next = { gradeMaxIndex: idx }
+    if (idx < this.data.gradeMinIndex) next.gradeMinIndex = idx
+    this.setData(next, () => this.validate())
   },
-
-  onPriceInput(event) {
-    this.setData({ 'form.price': event.detail.value }, () => this.validate())
+  onGymInput(e) {
+    this.setData({ 'form.gymName': e.detail.value }, () => this.validate())
   },
-
-  onNoteInput(event) {
-    this.setData({ 'form.note': event.detail.value })
+  onPriceInput(e) {
+    this.setData({ 'form.priceAmount': e.detail.value }, () => this.validate())
+  },
+  onPriceDescInput(e) {
+    this.setData({ 'form.priceDescription': e.detail.value }, () => this.validate())
+  },
+  onNoteInput(e) {
+    this.setData({ 'form.note': e.detail.value })
   },
 
   toggleAgreement() {
-    this.setData({ agreed: !this.data.agreed }, () => this.validate())
+    const agreed = !this.data.agreed
+    this.setData({
+      agreed,
+      'form.belayDeclaration': agreed ? '已声明保护能力且承诺现场遵守安全规则' : ''
+    }, () => this.validate())
   },
 
   validate() {
-    const form = this.data.form
-    const required = form.date && form.time && form.gym.trim() && form.grade.trim() && form.partnerNeed.trim()
-    const paidReady = !form.paidBelay || (form.price.trim() && this.data.agreed)
-    this.setData({ canSubmit: Boolean(required && paidReady) })
+    const f = this.data.form
+    const formForCheck = {
+      ...f,
+      gradeMin: this.data.gradeOptions[this.data.gradeMinIndex],
+      gradeMax: this.data.gradeOptions[this.data.gradeMaxIndex]
+    }
+    const errors = validatePostForm(formForCheck)
+    const canSubmit = Object.keys(errors).length === 0
+    this.setData({ errors, canSubmit })
   },
 
-  submitPost() {
-    if (!this.data.canSubmit) return
-
-    const form = this.data.form
-    const post = {
-      id: `post-${Date.now()}`,
-      author: '我',
-      avatarText: '我',
-      createdAt: '刚刚',
-      ...form,
-      gym: form.gym.trim(),
-      grade: form.grade.trim(),
-      partnerNeed: form.partnerNeed.trim(),
-      price: form.price.trim(),
-      note: form.note.trim(),
-      contact: '组队后交换微信',
-      joined: false,
-      mine: true
-    }
-    const storageKey = getApp().globalData.storageKey
-    const posts = wx.getStorageSync(storageKey) || []
-    wx.setStorageSync(storageKey, [post, ...posts])
-
-    wx.showToast({ title: '发布成功', icon: 'success' })
-    setTimeout(() => {
+  async submit() {
+    if (!this.data.canSubmit || this.data.submitting) return
+    this.setData({ submitting: true })
+    try {
+      const f = this.data.form
+      const payload = {
+        mode: f.mode,
+        climbTypes: f.climbTypes,
+        eventDate: f.eventDate,
+        eventTime: f.eventTime,
+        cityCode: f.cityCode,
+        cityName: f.cityName,
+        gymName: f.gymName.trim(),
+        belayLevel: f.belayLevel,
+        partnerCount: f.partnerCount,
+        gradeMin: this.data.gradeOptions[this.data.gradeMinIndex],
+        gradeMax: this.data.gradeOptions[this.data.gradeMaxIndex],
+        note: f.note.trim()
+      }
+      if (f.mode === 'paid_belay') {
+        payload.priceAmount = Number(f.priceAmount) || 0
+        payload.priceDescription = f.priceDescription.trim()
+        payload.belayDeclaration = f.belayDeclaration
+      }
+      const res = await postsService.createPost(payload)
+      const reviewing = res.status === 'reviewing'
+      wx.showToast({
+        title: reviewing ? '已提交，审核中' : '发布成功',
+        icon: reviewing ? 'none' : 'success'
+      })
       this.resetForm()
-      wx.switchTab({ url: '/pages/home/home' })
-    }, 700)
+      setTimeout(() => wx.switchTab({ url: '/pages/home/home' }), 700)
+    } catch (err) {
+      showError(err)
+    } finally {
+      this.setData({ submitting: false })
+    }
   },
 
   resetForm() {
     this.setData({
       agreed: false,
       canSubmit: false,
+      errors: {},
       form: {
-        paidBelay: false,
-        climbType: '顶绳',
-        date: '',
-        time: '',
-        city: this.data.cityOptions[this.data.cityIndex],
-        gym: '',
-        grade: '',
-        belayLevel: this.data.belayOptions[this.data.belayIndex],
-        partnerNeed: '',
-        price: '',
+        ...this.data.form,
+        eventDate: '',
+        eventTime: '',
+        gymName: '',
+        priceAmount: '',
+        priceDescription: '',
+        belayDeclaration: '',
         note: ''
       }
     })

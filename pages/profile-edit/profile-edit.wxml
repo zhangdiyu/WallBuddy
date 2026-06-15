@@ -1,0 +1,73 @@
+<view class="page profile-edit">
+  <view class="head">
+    <view class="section-eyebrow">PROFILE</view>
+    <view class="head-title">完善攀岩名片</view>
+    <view class="head-sub">越完整越容易被合拍的岩友看到。联系方式仅在组队成功后展示给对方。</view>
+  </view>
+
+  <view class="form card">
+    <view class="field-group">
+      <view class="label">昵称</view>
+      <input class="text-input {{errors.nickname ? 'err' : ''}}" maxlength="14"
+        value="{{form.nickname}}" placeholder="2-14 字" bindinput="onNicknameInput" />
+      <view wx:if="{{errors.nickname}}" class="err-tip">{{errors.nickname}}</view>
+    </view>
+
+    <view class="field-group">
+      <view class="label">常驻城市</view>
+      <picker mode="selector" range="{{cities}}" range-key="name" value="{{cityIndex}}" bindchange="onCityChange">
+        <view class="input-like">{{cities[cityIndex].name}}</view>
+      </picker>
+    </view>
+
+    <view class="field-group">
+      <view class="label">常爬类型</view>
+      <view class="chip-row">
+        <view wx:for="{{climbTypes}}" wx:key="value"
+          class="chip {{climbTypeMap[item.value] ? 'on' : ''}}"
+          data-value="{{item.value}}" bindtap="toggleClimbType">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="field-group">
+      <view class="label">攀爬难度</view>
+      <view class="grade-row">
+        <picker mode="selector" range="{{gradeOptions}}" value="{{gradeMinIndex}}" bindchange="onGradeMinChange">
+          <view class="input-like grade">最低 · {{gradeOptions[gradeMinIndex]}}</view>
+        </picker>
+        <view class="grade-dash">—</view>
+        <picker mode="selector" range="{{gradeOptions}}" value="{{gradeMaxIndex}}" bindchange="onGradeMaxChange">
+          <view class="input-like grade">最高 · {{gradeOptions[gradeMaxIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field-group">
+      <view class="label">保护能力</view>
+      <picker mode="selector" range="{{belayOptions}}" range-key="label" value="{{belayIndex}}" bindchange="onBelayChange">
+        <view class="input-like">{{belayOptions[belayIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field-group">
+      <view class="label">能力声明 <text class="optional">选填</text></view>
+      <input class="text-input" maxlength="80"
+        value="{{form.belayDeclaration}}" placeholder="例如：持馆内先锋认证 / 教练员证书"
+        bindinput="onDeclarationInput" />
+    </view>
+
+    <view class="field-group">
+      <view class="label">联系方式 <text class="optional">仅组队成功后对方可见</text></view>
+      <input class="text-input" maxlength="60"
+        value="{{form.contactMethod}}" placeholder="微信号 / 手机号 / 邮箱…"
+        bindinput="onContactInput" />
+      <view class="tip">建议留下你愿意被组队对象联系的方式。组队成功前不会公开。</view>
+    </view>
+  </view>
+
+  <button class="primary-button submit" disabled="{{submitting}}" bindtap="submit">
+    {{submitting ? '保存中…' : '保存'}}
+  </button>
+</view>

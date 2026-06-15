@@ -1,94 +1,159 @@
 <view class="page publish">
   <view class="intro">
+    <view class="intro-eyebrow">PUBLISH · 发布</view>
     <view class="intro-title">发起一次约攀</view>
-    <view class="intro-copy">把时间、能力和预期说清楚，更容易遇到合拍又靠谱的岩友。</view>
+    <view class="intro-copy">把时间、能力、预期写清楚，更容易遇到合拍又靠谱的岩友。</view>
   </view>
 
+  <!-- Mode 切换 -->
   <view class="mode-switch">
-    <view class="mode {{form.paidBelay ? '' : 'active'}}" data-paid="{{false}}" bindtap="setMode">
-      <text class="mode-title">找搭子</text>
-      <text class="mode-copy">互相保护，一起训练</text>
+    <view class="mode {{form.mode === 'partner' ? 'active' : ''}}" data-mode="partner" bindtap="setMode">
+      <view class="mode-mark">▲</view>
+      <view class="mode-title">找搭子</view>
+      <view class="mode-copy">互保为主，一起训练</view>
     </view>
-    <view class="mode {{form.paidBelay ? 'active paid' : ''}}" data-paid="{{true}}" bindtap="setMode">
-      <text class="mode-title">提供收费保护</text>
-      <text class="mode-copy">明确资质与收费标准</text>
+    <view class="mode paid {{form.mode === 'paid_belay' ? 'active' : ''}}" data-mode="paid_belay" bindtap="setMode">
+      <view class="mode-mark">¥</view>
+      <view class="mode-title">收费保护</view>
+      <view class="mode-copy">说明资质与费用</view>
     </view>
   </view>
 
   <view class="form-card card">
+    <!-- 攀爬类型（可多选） -->
     <view class="field-group">
-      <view class="label">约攀类型</view>
+      <view class="label">攀爬类型 <text class="optional">可多选</text></view>
       <view class="choice-row">
-        <view class="choice {{form.climbType === '顶绳' ? 'selected' : ''}}" data-value="顶绳" bindtap="selectType">顶绳</view>
-        <view class="choice {{form.climbType === '先锋' ? 'selected' : ''}}" data-value="先锋" bindtap="selectType">先锋</view>
+        <view
+          wx:for="{{climbTypes}}" wx:key="value"
+          class="choice {{climbTypeMap[item.value] ? 'selected' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="selectClimbType"
+        >
+          <text class="choice-mark">{{climbTypeMap[item.value] ? '✓' : ''}}</text>
+          <text>{{item.label}}</text>
+        </view>
       </view>
+      <view wx:if="{{errors.climbTypes}}" class="err-tip">{{errors.climbTypes}}</view>
     </view>
 
+    <!-- 日期/时间 -->
     <view class="field-grid">
       <view class="field-group half">
         <view class="label">日期</view>
-        <picker mode="date" value="{{form.date}}" start="{{today}}" bindchange="onDateChange">
-          <view class="input-like {{form.date ? '' : 'placeholder'}}">{{form.date || '选择日期'}}</view>
+        <picker mode="date" value="{{form.eventDate}}" start="{{today}}" bindchange="onDateChange">
+          <view class="input-like {{form.eventDate ? '' : 'placeholder'}} {{errors.eventDate ? 'err' : ''}}">
+            {{form.eventDate || '选择日期'}}
+          </view>
         </picker>
       </view>
       <view class="field-group half">
-        <view class="label">时间</view>
-        <picker mode="time" value="{{form.time}}" bindchange="onTimeChange">
-          <view class="input-like {{form.time ? '' : 'placeholder'}}">{{form.time || '选择时间'}}</view>
+        <view class="label">集合时间</view>
+        <picker mode="time" value="{{form.eventTime}}" bindchange="onTimeChange">
+          <view class="input-like {{form.eventTime ? '' : 'placeholder'}} {{errors.eventTime ? 'err' : ''}}">
+            {{form.eventTime || '选择时间'}}
+          </view>
         </picker>
       </view>
     </view>
 
+    <!-- 城市 + 岩馆 -->
     <view class="field-group">
       <view class="label">城市</view>
-      <picker mode="selector" range="{{cityOptions}}" value="{{cityIndex}}" bindchange="onCityChange">
-        <view class="input-like">{{cityOptions[cityIndex]}}</view>
+      <picker mode="selector" range="{{cities}}" range-key="name" value="{{cityIndex}}" bindchange="onCityChange">
+        <view class="input-like">{{cities[cityIndex].name}}</view>
       </picker>
     </view>
 
     <view class="field-group">
-      <view class="label">攀岩馆 / 岩场</view>
-      <input class="text-input" value="{{form.gym}}" placeholder="例如：香蕉攀岩馆·徐汇店" bindinput="onGymInput" />
+      <view class="label">岩馆 / 岩场</view>
+      <input class="text-input {{errors.gymName ? 'err' : ''}}" value="{{form.gymName}}"
+        placeholder="例如：香蕉攀岩馆 · 徐汇店"
+        bindinput="onGymInput" />
+      <view wx:if="{{errors.gymName}}" class="err-tip">{{errors.gymName}}</view>
     </view>
 
+    <!-- 难度区间 -->
     <view class="field-group">
-      <view class="label">你的攀爬难度</view>
-      <input class="text-input" value="{{form.grade}}" placeholder="例如：5.10a - 5.11a" bindinput="onGradeInput" />
+      <view class="label">攀爬难度</view>
+      <view class="grade-row">
+        <picker mode="selector" range="{{gradeOptions}}" value="{{gradeMinIndex}}" bindchange="onGradeMinChange">
+          <view class="input-like grade">最低 · {{gradeOptions[gradeMinIndex]}}</view>
+        </picker>
+        <view class="grade-dash">—</view>
+        <picker mode="selector" range="{{gradeOptions}}" value="{{gradeMaxIndex}}" bindchange="onGradeMaxChange">
+          <view class="input-like grade">最高 · {{gradeOptions[gradeMaxIndex]}}</view>
+        </picker>
+      </view>
     </view>
 
+    <!-- 保护能力 -->
     <view class="field-group">
       <view class="label">保护能力</view>
-      <picker mode="selector" range="{{belayOptions}}" value="{{belayIndex}}" bindchange="onBelayChange">
-        <view class="input-like">{{belayOptions[belayIndex]}}</view>
+      <picker mode="selector" range="{{belayOptions}}" range-key="label" value="{{belayIndex}}" bindchange="onBelayChange">
+        <view class="input-like">{{belayOptions[belayIndex].label}}</view>
       </picker>
     </view>
 
+    <!-- 搭子人数 / 服务说明 -->
     <view class="field-group">
-      <view class="label">{{form.paidBelay ? '服务说明' : '希望找几位搭子'}}</view>
-      <input class="text-input" value="{{form.partnerNeed}}" placeholder="{{form.paidBelay ? '例如：提供先锋保护' : '例如：找 1 位搭子'}}" bindinput="onNeedInput" />
+      <view class="label">{{form.mode === 'paid_belay' ? '可服务人次' : '需要搭子数'}}</view>
+      <picker mode="selector" range="{{partnerOptions}}" value="{{partnerIndex}}" bindchange="onPartnerChange">
+        <view class="input-like">{{partnerOptions[partnerIndex]}} 位</view>
+      </picker>
     </view>
 
-    <view wx:if="{{form.paidBelay}}" class="field-group paid-field">
-      <view class="label">收费标准</view>
-      <input class="text-input" value="{{form.price}}" placeholder="例如：80 元/小时" bindinput="onPriceInput" />
-      <view class="field-tip">请写明是否包含门票、装备或教学费用。</view>
+    <!-- 收费 -->
+    <view wx:if="{{form.mode === 'paid_belay'}}" class="paid-block">
+      <view class="field-group">
+        <view class="label">参考费用</view>
+        <view class="price-row">
+          <text class="currency">¥</text>
+          <input class="text-input price {{errors.priceAmount ? 'err' : ''}}" type="digit"
+            value="{{form.priceAmount}}" placeholder="80" bindinput="onPriceInput" />
+          <text class="unit">/ 次</text>
+        </view>
+        <view wx:if="{{errors.priceAmount}}" class="err-tip">{{errors.priceAmount}}</view>
+      </view>
+      <view class="field-group">
+        <view class="label">费用说明</view>
+        <input class="text-input {{errors.priceDescription ? 'err' : ''}}"
+          value="{{form.priceDescription}}"
+          placeholder="是否包含门票、装备、教学等"
+          bindinput="onPriceDescInput" />
+        <view wx:if="{{errors.priceDescription}}" class="err-tip">{{errors.priceDescription}}</view>
+      </view>
     </view>
 
+    <!-- 备注 -->
     <view class="field-group">
       <view class="label">补充说明</view>
-      <textarea class="textarea" value="{{form.note}}" maxlength="200" placeholder="训练目标、体重差偏好、保护习惯、集合方式等" bindinput="onNoteInput"></textarea>
+      <textarea class="textarea" value="{{form.note}}" maxlength="200"
+        placeholder="训练目标、体重差偏好、保护习惯、集合方式…" bindinput="onNoteInput"></textarea>
       <view class="counter">{{form.note.length}}/200</view>
     </view>
   </view>
 
-  <view wx:if="{{form.paidBelay}}" class="safety card">
-    <view class="safety-title">收费保护发布须知</view>
-    <view class="safety-copy">请确保具备场馆认可的保护能力或相关认证。平台仅提供信息撮合，不替代现场伙伴检查、场馆审核与个人安全判断。</view>
-    <view class="agree-row" bindtap="toggleAgreement">
-      <view class="checkbox {{agreed ? 'checked' : ''}}">{{agreed ? '✓' : ''}}</view>
-      <text>我已阅读并承诺如实填写能力与收费信息</text>
+  <!-- 收费保护额外提示 -->
+  <view wx:if="{{form.mode === 'paid_belay'}}" class="safety card">
+    <view class="safety-mark">⚠</view>
+    <view>
+      <view class="safety-title">收费保护发布须知</view>
+      <view class="safety-copy">请确保具备场馆认可的保护能力或相关认证。平台仅提供信息撮合，不替代现场伙伴检查、场馆审核与个人安全判断。</view>
+      <view class="agree-row" bindtap="toggleAgreement">
+        <view class="checkbox {{agreed ? 'checked' : ''}}">{{agreed ? '✓' : ''}}</view>
+        <text>我已阅读，并承诺如实填写能力与费用</text>
+      </view>
+      <view wx:if="{{errors.belayDeclaration}}" class="err-tip">{{errors.belayDeclaration}}</view>
     </view>
   </view>
 
-  <button class="primary-button submit" disabled="{{!canSubmit}}" bindtap="submitPost">发布到约攀广场</button>
+  <button class="primary-button submit" disabled="{{!canSubmit || submitting}}" bindtap="submit">
+    {{submitting ? '提交中…' : '发布到约攀广场'}}
+  </button>
+
+  <view class="footnote">
+    发布即表示同意 <navigator url="/pages/agreement/agreement" open-type="navigate" class="link">用户协议</navigator>
+    与 <navigator url="/pages/privacy/privacy" open-type="navigate" class="link">隐私政策</navigator>。
+  </view>
 </view>

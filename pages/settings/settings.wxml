@@ -1,0 +1,75 @@
+<view class="page settings">
+  <view class="head">
+    <view class="section-eyebrow">SETTINGS</view>
+    <view class="head-title">设置</view>
+  </view>
+
+  <view class="group card">
+    <view class="row" bindtap="goEdit">
+      <view class="row-left">
+        <view class="row-icon">✎</view>
+        <view>
+          <view class="row-title">编辑攀岩名片</view>
+          <view class="row-sub muted">昵称、城市、攀爬难度与保护能力</view>
+        </view>
+      </view>
+      <view class="chev">›</view>
+    </view>
+  </view>
+
+  <view class="group card">
+    <view class="row" bindtap="goAgreement">
+      <view class="row-left">
+        <view class="row-icon">§</view>
+        <view><view class="row-title">用户协议</view></view>
+      </view>
+      <view class="chev">›</view>
+    </view>
+    <view class="row" bindtap="goPrivacy">
+      <view class="row-left">
+        <view class="row-icon">⌥</view>
+        <view><view class="row-title">隐私政策</view></view>
+      </view>
+      <view class="chev">›</view>
+    </view>
+    <view class="row" bindtap="goSafety">
+      <view class="row-left">
+        <view class="row-icon">⚠</view>
+        <view><view class="row-title">安全规则</view></view>
+      </view>
+      <view class="chev">›</view>
+    </view>
+  </view>
+
+  <view class="group card">
+    <view class="row" bindtap="contactSupport">
+      <view class="row-left">
+        <view class="row-icon">✉</view>
+        <view><view class="row-title">联系平台</view></view>
+      </view>
+      <view class="chev">›</view>
+    </view>
+    <view class="row" bindtap="clearCache">
+      <view class="row-left">
+        <view class="row-icon">⌫</view>
+        <view><view class="row-title">清除本地缓存</view></view>
+      </view>
+      <view class="chev">›</view>
+    </view>
+  </view>
+
+  <view class="group card danger">
+    <view class="row" bindtap="deleteAccount">
+      <view class="row-left">
+        <view class="row-icon danger">×</view>
+        <view>
+          <view class="row-title danger">注销账号</view>
+          <view class="row-sub muted">注销后发布与申请将不可恢复</view>
+        </view>
+      </view>
+      <view class="chev">›</view>
+    </view>
+  </view>
+
+  <view class="version">WallBuddy · 岩友 v0.1.0</view>
+</view>
