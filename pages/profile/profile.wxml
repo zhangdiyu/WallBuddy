@@ -1,59 +1,127 @@
 <view class="page profile">
-  <view class="profile-card">
-    <view class="profile-avatar">我</view>
-    <view>
-      <view class="profile-name">微信用户</view>
-      <view class="profile-sub">完善能力资料，找到更匹配的岩友</view>
+  <!-- 用户名片 -->
+  <view class="profile-hero">
+    <view class="hero-glow"></view>
+    <view class="hero-row">
+      <view class="profile-avatar">{{user.nickname[0] || '岩'}}</view>
+      <view class="profile-meta">
+        <view class="profile-name">{{user.nickname || '微信用户'}}</view>
+        <view class="profile-sub">{{user.city || '未设置城市'}} · {{profile.belayLevel}}</view>
+      </view>
+      <view class="edit-btn" bindtap="editProfile">编辑</view>
     </view>
-  </view>
 
-  <view class="ability card">
-    <view class="ability-head">
-      <view class="section-title">我的攀岩名片</view>
-      <view class="edit" bindtap="editProfile">编辑</view>
-    </view>
     <view class="ability-grid">
       <view class="ability-item">
         <text class="ability-label">常爬类型</text>
         <text class="ability-value">{{profile.climbType}}</text>
       </view>
+      <view class="ability-divider"></view>
       <view class="ability-item">
         <text class="ability-label">当前难度</text>
         <text class="ability-value">{{profile.grade}}</text>
       </view>
-      <view class="ability-item full">
+      <view class="ability-divider"></view>
+      <view class="ability-item">
         <text class="ability-label">保护能力</text>
-        <text class="ability-value">{{profile.belayLevel}}</text>
+        <text class="ability-value short">{{profile.belayLevel}}</text>
       </view>
     </view>
   </view>
 
+  <!-- 入口 -->
+  <view class="quick-row">
+    <view class="quick" bindtap="goApplications">
+      <view class="quick-icon">📥</view>
+      <text>组队申请</text>
+    </view>
+    <view class="quick" bindtap="goSafety">
+      <view class="quick-icon">⚠</view>
+      <text>安全规则</text>
+    </view>
+    <view class="quick" bindtap="goSettings">
+      <view class="quick-icon">⚙</view>
+      <text>设置</text>
+    </view>
+  </view>
+
+  <!-- Tabs -->
   <view class="tabs">
-    <view class="tab {{activeTab === 'mine' ? 'active' : ''}}" data-tab="mine" bindtap="switchTab">我的发布 {{minePosts.length}}</view>
-    <view class="tab {{activeTab === 'joined' ? 'active' : ''}}" data-tab="joined" bindtap="switchTab">组队申请 {{joinedPosts.length}}</view>
-  </view>
-
-  <view wx:if="{{displayPosts.length}}">
-    <view class="mini-card card" wx:for="{{displayPosts}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
-      <view class="mini-top">
-        <view class="mini-date">{{item.dateLabel}} · {{item.time}}</view>
-        <view class="mini-type">{{item.climbType}}</view>
-      </view>
-      <view class="mini-gym">{{item.gym}}</view>
-      <view class="mini-foot">
-        <text>{{item.grade}}</text>
-        <text class="status">{{activeTab === 'mine' ? '已发布' : '等待对方确认'}}</text>
-      </view>
+    <view class="tab {{activeTab === 'mine' ? 'active' : ''}}" data-tab="mine" bindtap="switchTab">
+      我的发布
+      <text wx:if="{{minePosts.length}}" class="tab-count">{{minePosts.length}}</text>
+    </view>
+    <view class="tab {{activeTab === 'joined' ? 'active' : ''}}" data-tab="joined" bindtap="switchTab">
+      我的申请
+      <text wx:if="{{myApps.length}}" class="tab-count">{{myApps.length}}</text>
     </view>
   </view>
 
-  <view wx:else class="empty card">
-    <view class="empty-title">{{activeTab === 'mine' ? '还没有发布约攀' : '还没有组队申请'}}</view>
-    <view class="muted">{{activeTab === 'mine' ? '定个时间，发起你的第一次约攀。' : '去广场看看谁和你的计划合拍。'}}</view>
-    <button class="empty-button" bindtap="handleEmptyAction">
-      {{activeTab === 'mine' ? '发布约攀' : '去找岩友'}}
-    </button>
-  </view>
+  <!-- 我的发布 -->
+  <block wx:if="{{activeTab === 'mine'}}">
+    <view wx:if="{{minePosts.length}}">
+      <view wx:for="{{minePosts}}" wx:key="postId" class="record-card card"
+        data-id="{{item.postId}}" bindtap="openDetail">
+        <view class="record-head">
+          <view class="record-date">{{item.dateLabel}} · {{item.eventTime}}</view>
+          <view class="status-tag {{item.statusClass}}">{{item.statusLabel}}</view>
+        </view>
+        <view class="record-gym">{{item.gymName}}</view>
+        <view class="record-foot">
+          <view class="record-tags">
+            <view class="pill">{{item.modeLabel}}</view>
+            <view class="pill">{{item.climbLabel}}</view>
+            <view class="pill accent">{{item.grade}}</view>
+          </view>
+          <view class="record-extra">名额 {{item.slot}} · 申请 {{item.applicationCount}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty card">
+      <view class="empty-mark">△</view>
+      <view class="empty-title">还没有发布约攀</view>
+      <view class="muted">定个时间，发起你的第一次约攀。</view>
+      <button class="empty-button" bindtap="handleEmpty">发布约攀</button>
+    </view>
+  </block>
 
-  <view class="safety-link" bindtap="showSafety">攀岩安全与平台规则</view>
+  <!-- 我的申请 -->
+  <block wx:elif="{{activeTab === 'joined'}}">
+    <view wx:if="{{myApps.length}}">
+      <view wx:for="{{myApps}}" wx:key="applicationId" class="record-card card"
+        data-id="{{item.postId}}" bindtap="openDetail">
+        <view class="record-head">
+          <view class="record-date">{{item.dateLabel}} · {{item.eventTime}}</view>
+          <view class="status-tag {{item.statusClass}}">{{item.statusLabel}}</view>
+        </view>
+        <view class="record-gym">{{item.gymName}}</view>
+        <view class="record-author muted">@{{item.author}} · {{item.cityName}}</view>
+        <view class="record-foot">
+          <view class="record-tags">
+            <view class="pill">{{item.modeLabel}}</view>
+            <view class="pill">{{item.climbLabel}}</view>
+            <view class="pill accent">{{item.grade}}</view>
+          </view>
+          <view class="record-extra">{{item.relative}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty card">
+      <view class="empty-mark">⌖</view>
+      <view class="empty-title">还没有组队申请</view>
+      <view class="muted">去广场看看谁和你的计划合拍。</view>
+      <button class="empty-button" bindtap="handleEmpty">去找岩友</button>
+    </view>
+  </block>
+
+  <view wx:if="{{loading}}" class="loading-bar">加载中…</view>
+
+  <!-- 协议链接 -->
+  <view class="footer-links">
+    <navigator url="/pages/agreement/agreement" class="footer-link">用户协议</navigator>
+    <text class="footer-dot">·</text>
+    <navigator url="/pages/privacy/privacy" class="footer-link">隐私政策</navigator>
+    <text class="footer-dot">·</text>
+    <navigator url="/pages/safety/safety" class="footer-link">安全规则</navigator>
+  </view>
 </view>

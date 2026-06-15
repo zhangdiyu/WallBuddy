@@ -1,86 +1,160 @@
-const { formatDateLabel } = require('../../utils/date')
+const postsService = require('../../services/posts')
+const { showError } = require('../../services/cloud')
+const { CITIES, CLIMB_TYPES, GRADE_BUCKETS } = require('../../utils/constants')
+const { formatDateLabel, todayShanghai, relativeLabel } = require('../../utils/time')
+
+const CITY_OPTIONS = [{ code: 'all', name: '全部城市' }].concat(CITIES)
+const TYPE_OPTIONS = [{ value: 'all', label: '全部类型' }].concat(CLIMB_TYPES)
+const MODE_OPTIONS = [
+  { value: 'all', label: '全部' },
+  { value: 'partner', label: '找搭子' },
+  { value: 'paid_belay', label: '收费保护' }
+]
 
 Page({
   data: {
     posts: [],
-    filteredPosts: [],
-    cityCount: 0,
-    cityOptions: ['全部城市', '上海', '杭州', '北京', '深圳', '广州', '成都'],
-    typeOptions: ['全部类型', '顶绳', '先锋'],
-    gradeOptions: ['全部难度', '5.8 - 5.9', '5.10', '5.11', '5.12+'],
+    nextCursor: null,
+    loading: false,
+    loadingMore: false,
+    hasMore: true,
+
+    cityOptions: CITY_OPTIONS,
     cityIndex: 0,
+    typeOptions: TYPE_OPTIONS,
     typeIndex: 0,
+    gradeOptions: GRADE_BUCKETS,
     gradeIndex: 0,
+    modeOptions: MODE_OPTIONS,
+    modeValue: 'all',
     filterDate: '',
-    paidOnly: false
+    today: todayShanghai(),
+    cityCount: 0,
+    showFilters: true
+  },
+
+  onLoad() {
+    this.refresh()
   },
 
   onShow() {
-    this.loadPosts()
+    // 从详情页返回时刷新
+    if (this._needRefresh) {
+      this._needRefresh = false
+      this.refresh()
+    }
   },
 
   onPullDownRefresh() {
-    this.loadPosts()
-    wx.stopPullDownRefresh()
+    this.refresh().finally(() => wx.stopPullDownRefresh())
   },
 
-  loadPosts() {
-    const storageKey = getApp().globalData.storageKey
-    const posts = (wx.getStorageSync(storageKey) || []).map(post => ({
-      ...post,
-      dateLabel: formatDateLabel(post.date)
-    }))
-    const cityCount = new Set(posts.map(post => post.city)).size
-    this.setData({ posts, cityCount }, () => this.applyFilters())
+  onReachBottom() {
+    this.loadMore()
   },
 
-  onCityChange(event) {
-    this.setData({ cityIndex: Number(event.detail.value) }, () => this.applyFilters())
-  },
-
-  onTypeChange(event) {
-    this.setData({ typeIndex: Number(event.detail.value) }, () => this.applyFilters())
-  },
-
-  onGradeChange(event) {
-    this.setData({ gradeIndex: Number(event.detail.value) }, () => this.applyFilters())
-  },
-
-  onDateChange(event) {
-    this.setData({ filterDate: event.detail.value }, () => this.applyFilters())
-  },
-
-  togglePaid() {
-    this.setData({ paidOnly: !this.data.paidOnly }, () => this.applyFilters())
-  },
-
-  resetFilters() {
-    this.setData({
-      cityIndex: 0,
-      typeIndex: 0,
-      gradeIndex: 0,
-      filterDate: '',
-      paidOnly: false
-    }, () => this.applyFilters())
-  },
-
-  applyFilters() {
+  buildFilters() {
     const city = this.data.cityOptions[this.data.cityIndex]
     const type = this.data.typeOptions[this.data.typeIndex]
     const grade = this.data.gradeOptions[this.data.gradeIndex]
-    const filteredPosts = this.data.posts.filter(post => {
-      const cityMatched = city === '全部城市' || post.city === city
-      const typeMatched = type === '全部类型' || post.climbType === type
-      const dateMatched = !this.data.filterDate || post.date === this.data.filterDate
-      const paidMatched = !this.data.paidOnly || post.paidBelay
-      const gradeMatched = grade === '全部难度' || post.grade.includes(grade.replace('+', ''))
-      return cityMatched && typeMatched && dateMatched && paidMatched && gradeMatched
-    })
-    this.setData({ filteredPosts })
+    return {
+      cityCode: city.code,
+      climbType: type.value,
+      gradeBucket: grade.value,
+      mode: this.data.modeValue,
+      eventDate: this.data.filterDate || ''
+    }
   },
 
-  openDetail(event) {
-    wx.navigateTo({ url: `/pages/detail/detail?id=${event.currentTarget.dataset.id}` })
+  async refresh() {
+    this.setData({ loading: true, hasMore: true })
+    try {
+      const res = await postsService.listPosts(this.buildFilters(), null)
+      const posts = (res.posts || []).map(this.shape)
+      const cityCount = new Set(posts.map(p => p.cityCode)).size
+      this.setData({
+        posts,
+        nextCursor: res.nextCursor,
+        hasMore: Boolean(res.nextCursor),
+        cityCount
+      })
+    } catch (err) {
+      showError(err)
+    } finally {
+      this.setData({ loading: false })
+    }
+  },
+
+  async loadMore() {
+    if (!this.data.hasMore || this.data.loading || this.data.loadingMore) return
+    this.setData({ loadingMore: true })
+    try {
+      const res = await postsService.listPosts(this.buildFilters(), this.data.nextCursor)
+      const more = (res.posts || []).map(this.shape)
+      this.setData({
+        posts: this.data.posts.concat(more),
+        nextCursor: res.nextCursor,
+        hasMore: Boolean(res.nextCursor)
+      })
+    } catch (err) {
+      showError(err)
+    } finally {
+      this.setData({ loadingMore: false })
+    }
+  },
+
+  shape(p) {
+    const isPaid = p.mode === 'paid_belay'
+    const author = (p.author && p.author.nickname) || '岩友'
+    const climbTypes = p.climbTypes || []
+    const climbLabel = climbTypes.length
+      ? climbTypes.map(t => t === 'lead' ? '先锋' : '顶绳').join(' / ')
+      : '—'
+    const isLeadOnly = climbTypes.length === 1 && climbTypes[0] === 'lead'
+    return Object.assign({}, p, {
+      author,
+      avatarText: author.slice(0, 1),
+      dateLabel: formatDateLabel(p.eventDate),
+      timeLabel: p.eventTime || '',
+      grade: p.gradeMin === p.gradeMax ? p.gradeMin : `${p.gradeMin} – ${p.gradeMax}`,
+      modeLabel: isPaid ? '收费保护' : '找搭子',
+      climbLabel,
+      climbBadgeClass: isLeadOnly ? 'lead' : 'top_rope',
+      slot: `${p.acceptedCount || 0} / ${p.partnerCount}`,
+      priceLabel: isPaid && p.priceAmount ? `¥${p.priceAmount}` : '',
+      relative: relativeLabel(p.createdAt)
+    })
+  },
+
+  onCityChange(e) {
+    this.setData({ cityIndex: Number(e.detail.value) }, () => this.refresh())
+  },
+  onTypeChange(e) {
+    this.setData({ typeIndex: Number(e.detail.value) }, () => this.refresh())
+  },
+  onGradeChange(e) {
+    this.setData({ gradeIndex: Number(e.detail.value) }, () => this.refresh())
+  },
+  onDateChange(e) {
+    this.setData({ filterDate: e.detail.value }, () => this.refresh())
+  },
+  setMode(e) {
+    this.setData({ modeValue: e.currentTarget.dataset.value }, () => this.refresh())
+  },
+  resetFilters() {
+    this.setData({
+      cityIndex: 0, typeIndex: 0, gradeIndex: 0,
+      filterDate: '', modeValue: 'all'
+    }, () => this.refresh())
+  },
+
+  toggleFilters() {
+    this.setData({ showFilters: !this.data.showFilters })
+  },
+
+  openDetail(e) {
+    this._needRefresh = true
+    wx.navigateTo({ url: `/pages/detail/detail?id=${e.currentTarget.dataset.id}` })
   },
 
   goPublish() {

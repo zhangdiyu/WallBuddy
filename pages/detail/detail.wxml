@@ -1,25 +1,38 @@
-<view wx:if="{{post}}" class="page detail">
-  <view class="detail-hero">
+<view wx:if="{{loading}}" class="page detail">
+  <view class="loading-bar">加载中…</view>
+</view>
+
+<view wx:elif="{{post}}" class="page detail">
+  <!-- Hero -->
+  <view class="detail-hero {{post.mode === 'paid_belay' ? 'paid' : ''}}">
+    <view class="hero-glow"></view>
     <view class="hero-top">
-      <view class="avatar">{{post.avatarText}}</view>
+      <view class="avatar-mark dark">{{post.avatarText}}</view>
       <view class="author-wrap">
         <view class="author">{{post.author}}</view>
-        <view class="created">{{post.createdAt}} 发布</view>
+        <view class="created">{{post.cityName}} · {{post.relative}} 发布</view>
       </view>
-      <view class="type-badge {{post.climbType === '先锋' ? 'lead' : ''}}">{{post.climbType}}</view>
+      <view class="status-tag {{statusClass}}">{{statusLabel}}</view>
     </view>
     <view class="big-date">{{post.dateLabel}}</view>
-    <view class="big-time">{{post.time}} 集合</view>
+    <view class="big-time">{{post.eventTime}} · 集合</view>
+    <view class="hero-pills">
+      <view class="pill dark">{{post.modeLabel}}</view>
+      <view class="pill dark">{{post.climbLabel}}</view>
+      <view class="pill dark">{{post.grade}}</view>
+    </view>
   </view>
 
+  <!-- 地点 -->
   <view class="location card">
     <view class="icon-box">⌖</view>
     <view class="location-copy">
-      <view class="gym">{{post.gym}}</view>
-      <view class="muted">{{post.city}} · 请组队后确认具体集合点</view>
+      <view class="gym">{{post.gymName}}</view>
+      <view class="muted">{{post.cityName}} · 组队成功后再确认具体集合点</view>
     </view>
   </view>
 
+  <!-- 信息 -->
   <view class="info-card card">
     <view class="section-title">能力与需求</view>
     <view class="info-row">
@@ -28,34 +41,97 @@
     </view>
     <view class="info-row">
       <text class="info-label">保护能力</text>
-      <text class="info-value">{{post.belayLevel}}</text>
+      <text class="info-value">{{post.belayLabel}}</text>
     </view>
     <view class="info-row">
-      <text class="info-label">组队需求</text>
-      <text class="info-value">{{post.partnerNeed}}</text>
+      <text class="info-label">名额</text>
+      <text class="info-value">{{post.slot}}</text>
     </view>
-    <view wx:if="{{post.paidBelay}}" class="info-row price-row">
-      <text class="info-label">收费标准</text>
-      <text class="info-value price">{{post.price}}</text>
+    <view wx:if="{{post.mode === 'paid_belay'}}" class="info-row">
+      <text class="info-label">参考费用</text>
+      <text class="info-value price">¥{{post.priceAmount}}</text>
+    </view>
+    <view wx:if="{{post.mode === 'paid_belay'}}" class="info-row">
+      <text class="info-label">费用说明</text>
+      <text class="info-value subtle">{{post.priceDescription}}</text>
     </view>
   </view>
 
+  <!-- 备注 -->
   <view class="note-card card">
     <view class="section-title">想说的话</view>
     <view class="note">{{post.note || '发布者没有补充说明。'}}</view>
   </view>
 
+  <!-- 已组队的联系方式 -->
+  <view wx:if="{{matchedContact}}" class="contact-card card">
+    <view class="section-eyebrow">已组队 · 联系方式</view>
+    <view class="section-title">{{matchedContact.nickname}}</view>
+    <view class="contact-row" bindtap="copyContact">
+      <text class="contact-method">{{matchedContact.contactMethod || '对方未填写联系方式'}}</text>
+      <view wx:if="{{matchedContact.contactMethod}}" class="copy-link">复制</view>
+    </view>
+    <view class="muted small">仅你与对方可见。请通过约定方式确认集合细节。</view>
+  </view>
+
+  <!-- 安全提示 -->
   <view class="check-card card">
-    <view class="check-title">上墙前，再做一次伙伴检查</view>
-    <view class="check-copy">安全带、绳结、主锁、保护器、绳尾。收费保护也不代表平台认证，请自行核验能力与资质。</view>
+    <view class="check-mark">⚠</view>
+    <view>
+      <view class="check-title">上墙前，再做一次伙伴检查</view>
+      <view class="check-copy">安全带 · 绳结 · 主锁 · 保护器 · 绳尾。收费保护并不代表平台认证，请自行核验对方能力与资质。</view>
+    </view>
+  </view>
+
+  <!-- 更多操作 -->
+  <view class="more-row">
+    <view wx:if="{{!post.isOwner}}" class="more-link" bindtap="goReport">举报</view>
+    <view wx:if="{{!post.isOwner}}" class="more-link" bindtap="blockOwner">拉黑</view>
   </view>
 
   <view class="bottom-space"></view>
+
+  <!-- 底栏 -->
   <view class="action-bar">
     <button class="secondary-button" open-type="share">转发</button>
-    <button wx:if="{{!post.mine}}" class="primary-button join-button {{post.joined ? 'joined' : ''}}" bindtap="toggleJoin">
-      {{post.joined ? '已申请组队' : '申请组队'}}
-    </button>
-    <button wx:else class="primary-button join-button" bindtap="deletePost">删除发布</button>
+
+    <!-- 发布者 -->
+    <block wx:if="{{post.isOwner}}">
+      <button wx:if="{{post.status === 'published' || post.status === 'full'}}" class="ghost-button manage" bindtap="manageApplications">
+        管理申请 {{post.applicationCount || 0}}
+      </button>
+      <button wx:if="{{post.status === 'published' || post.status === 'full'}}" class="primary-button main" bindtap="cancelPost">取消活动</button>
+      <button wx:elif="{{post.status === 'cancelled' || post.status === 'expired' || post.status === 'rejected'}}" class="primary-button main" bindtap="deletePost">删除发布</button>
+    </block>
+
+    <!-- 申请人 -->
+    <block wx:elif="{{post.viewerApplicationStatus === 'pending'}}">
+      <button class="ghost-button main" bindtap="cancelApply">取消申请</button>
+    </block>
+    <block wx:elif="{{post.viewerApplicationStatus === 'accepted'}}">
+      <button class="primary-button main" disabled>已组队 · {{post.dateLabel}}</button>
+    </block>
+    <block wx:elif="{{post.status === 'published'}}">
+      <button class="primary-button main" bindtap="openApplyDialog">申请组队</button>
+    </block>
+    <block wx:else>
+      <button class="primary-button main" disabled>{{statusLabel}}</button>
+    </block>
+  </view>
+
+  <!-- 申请弹窗 -->
+  <view wx:if="{{showApplyDialog}}" class="dialog-mask" bindtap="closeApplyDialog">
+    <view class="dialog" catchtap="">
+      <view class="dialog-title">说几句吧</view>
+      <view class="dialog-sub">告诉对方你的目标、装备情况或其它想沟通的事。</view>
+      <textarea class="textarea" maxlength="120" placeholder="例如：我体重 60kg，自带半绳，希望先做地面拉测后再上墙。"
+        value="{{applyMessage}}" bindinput="onApplyMessageInput" auto-focus></textarea>
+      <view class="dialog-actions">
+        <button class="subtle-button" bindtap="closeApplyDialog">再想想</button>
+        <button class="primary-button" disabled="{{submitting}}" bindtap="submitApply">
+          {{submitting ? '提交中…' : '发送申请'}}
+        </button>
+      </view>
+    </view>
   </view>
 </view>

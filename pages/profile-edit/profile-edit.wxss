@@ -1,0 +1,110 @@
+.profile-edit { padding-top: 18rpx; }
+
+.head {
+  padding: 14rpx 6rpx 26rpx;
+}
+
+.head-title {
+  font-size: 50rpx;
+  font-weight: 800;
+  color: #1f2620;
+}
+
+.head-sub {
+  margin-top: 12rpx;
+  color: #777970;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.form {
+  padding: 32rpx 28rpx 8rpx;
+}
+
+.field-group { margin-bottom: 28rpx; }
+
+.label {
+  margin-bottom: 14rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #2a2e27;
+}
+
+.optional {
+  margin-left: 8rpx;
+  color: #aaa9a2;
+  font-size: 21rpx;
+  font-weight: 500;
+}
+
+.text-input,
+.input-like {
+  width: 100%;
+  height: 84rpx;
+  padding: 0 22rpx;
+  border: 2rpx solid #e5e2d9;
+  border-radius: 18rpx;
+  background: #fbf8ef;
+  font-size: 25rpx;
+  color: #2a2e27;
+}
+
+.input-like {
+  display: flex;
+  align-items: center;
+}
+
+.text-input.err { border-color: #c84d29; background: #fbe5db; }
+
+.err-tip {
+  margin-top: 8rpx;
+  color: #c84d29;
+  font-size: 22rpx;
+}
+
+.tip {
+  margin-top: 8rpx;
+  color: #97968d;
+  font-size: 21rpx;
+}
+
+.chip-row {
+  display: flex;
+  gap: 14rpx;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 14rpx 26rpx;
+  border-radius: 22rpx;
+  background: #fbf8ef;
+  border: 2rpx solid #e1ddd0;
+  color: #5e605a;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.chip.on {
+  background: #fbe5db;
+  border-color: #c84d29;
+  color: #a13d21;
+  font-weight: 800;
+}
+
+.grade-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.grade-row picker { flex: 1; }
+
+.grade-dash { color: #b9b8b0; font-size: 28rpx; }
+
+.input-like.grade {
+  font-size: 24rpx;
+  font-weight: 600;
+  justify-content: center;
+}
+
+.submit { margin-top: 26rpx; }

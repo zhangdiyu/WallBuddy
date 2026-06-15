@@ -1,0 +1,46 @@
+<view class="page applications">
+  <view class="head">
+    <view class="section-eyebrow">MY APPLICATIONS</view>
+    <view class="head-title">我的组队申请</view>
+    <view class="head-sub">已发出的申请、组队结果与回应都在这里。</view>
+  </view>
+
+  <view wx:if="{{applications.length}}">
+    <view wx:for="{{applications}}" wx:key="applicationId" class="app-card card"
+      data-id="{{item.postId}}" bindtap="goDetail">
+      <view class="app-head">
+        <view class="app-date">{{item.dateLabel}} · {{item.eventTime}}</view>
+        <view class="status-tag {{item.statusClass}}">{{item.statusLabel}}</view>
+      </view>
+      <view class="app-gym">{{item.gymName}}</view>
+      <view class="app-meta muted">@{{item.author}} · {{item.cityName || '—'}} · {{item.relative}}</view>
+
+      <view class="app-tags">
+        <view class="pill">{{item.modeLabel}}</view>
+        <view class="pill">{{item.climbLabel}}</view>
+        <view class="pill accent">{{item.grade}}</view>
+      </view>
+
+      <view wx:if="{{item.message}}" class="app-msg">
+        <text class="quote">"</text>
+        <text>{{item.message}}</text>
+      </view>
+
+      <view wx:if="{{item.isAccepted}}" class="hint accepted">已组队，可在详情页查看联系方式</view>
+      <view wx:elif="{{item.isPending}}" class="app-actions">
+        <view class="link-btn" catchtap="cancelOne" data-id="{{item.applicationId}}">取消申请</view>
+        <view class="link-btn primary">去看详情 →</view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-bar">加载中…</view>
+    <view wx:elif="{{!hasMore}}" class="list-end">- 没有更多了 -</view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty card">
+    <view class="empty-mark">⌖</view>
+    <view class="empty-title">还没有发出过申请</view>
+    <view class="muted">去广场看看，谁和你的计划合拍。</view>
+    <button class="empty-button" bindtap="goHome">去找岩友</button>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<view class="page article">
+  <view class="head">
+    <view class="section-eyebrow">USER AGREEMENT</view>
+    <view class="head-title">用户协议</view>
+    <view class="head-sub">最后更新：2026 年 6 月 · v1.0.0</view>
+  </view>
+
+  <view class="article-card card">
+    <view class="art-h">一、服务说明</view>
+    <view class="art-p">WallBuddy（以下简称"岩友"）是一个面向攀岩爱好者的约伴信息撮合平台，帮助你发现合适的攀岩搭子，或发布收费保护信息。平台仅提供信息撮合服务，不替代你与岩馆、教练或对方在现场的安全判断与责任分担。</view>
+
+    <view class="art-h">二、用户行为</view>
+    <view class="art-p">- 你应保证所发布的内容真实、合法、不侵犯他人权益。<br/>- 不得发布虚假信息、骚扰他人、传播违法内容、绕过平台进行欺诈或交易。<br/>- 一旦组队成功，请遵守约定时间地点、互相尊重、配合伙伴检查。</view>
+
+    <view class="art-h">三、收费保护</view>
+    <view class="art-p">收费保护信息中的费用为发布者主动声明的参考价格，平台不代收、不结算、不保证发布者的能力、资质或服务结果。所有交易、纠纷由双方自行处理。</view>
+
+    <view class="art-h">四、内容审核</view>
+    <view class="art-p">平台会对用户提交的文本与图片进行内容安全审核。审核未通过的内容不会被公开。如对审核结果有异议，可通过设置 - 联系平台反馈。</view>
+
+    <view class="art-h">五、责任限制</view>
+    <view class="art-p">攀岩是高风险运动，参与者应自行评估自身能力、装备状况与场地规则。在法律允许的最大范围内，平台不对用户线下发生的人身伤害、装备损坏、财产损失承担责任。</view>
+
+    <view class="art-h">六、协议变更</view>
+    <view class="art-p">协议如有更新，会在小程序内提示并要求重新阅读。继续使用即视为同意更新后的协议。</view>
+
+    <view class="art-foot">如对协议有疑问，请通过"设置 - 联系平台"与我们沟通。</view>
+  </view>
+</view>

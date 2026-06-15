@@ -1,0 +1,76 @@
+.settings { padding-top: 18rpx; }
+
+.head {
+  padding: 14rpx 6rpx 24rpx;
+}
+
+.head-title {
+  font-size: 50rpx;
+  font-weight: 800;
+  color: #1f2620;
+}
+
+.group {
+  margin-bottom: 18rpx;
+  padding: 4rpx 26rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-bottom: 2rpx dashed #efeadc;
+}
+
+.group .row:last-child { border-bottom: none; }
+
+.row-left {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.row-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  background: #ece9df;
+  color: #545851;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.row-icon.danger {
+  background: #fbe5db;
+  color: #c84d29;
+}
+
+.row-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1f2620;
+}
+
+.row-title.danger { color: #c84d29; }
+
+.row-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+}
+
+.chev {
+  color: #c8c5b8;
+  font-size: 36rpx;
+}
+
+.version {
+  margin: 30rpx 0 10rpx;
+  color: #b9b8b0;
+  font-size: 22rpx;
+  text-align: center;
+  letter-spacing: 1rpx;
+}

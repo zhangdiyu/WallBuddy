@@ -1,0 +1,59 @@
+<view class="page safety-page">
+  <view class="head">
+    <view class="section-eyebrow">SAFETY</view>
+    <view class="head-title">攀岩安全规则</view>
+    <view class="head-sub">平台仅提供信息撮合，安全判断与现场决定权在你自己。</view>
+  </view>
+
+  <view class="rule card">
+    <view class="rule-num">01</view>
+    <view>
+      <view class="rule-title">伙伴检查 BUDDY CHECK</view>
+      <view class="rule-copy">每次上墙前，互相检查安全带、绳结、主锁、保护器、绳尾。无论搭子还是付费保护，没有伙伴检查就不要开始。</view>
+    </view>
+  </view>
+
+  <view class="rule card">
+    <view class="rule-num">02</view>
+    <view>
+      <view class="rule-title">能力如实声明</view>
+      <view class="rule-copy">攀爬难度、保护能力、是否能做先锋保护，请如实填写。岩友的安全很大程度上取决于你的诚实。</view>
+    </view>
+  </view>
+
+  <view class="rule card">
+    <view class="rule-num">03</view>
+    <view>
+      <view class="rule-title">收费保护不是认证</view>
+      <view class="rule-copy">"提供收费保护"只代表对方愿意按声明的价格提供保护，不代表平台已审核能力或资质。请到岩馆现场再次确认。</view>
+    </view>
+  </view>
+
+  <view class="rule card">
+    <view class="rule-num">04</view>
+    <view>
+      <view class="rule-title">遵守场馆规则</view>
+      <view class="rule-copy">每个岩馆都有自己的安全规则、保护考核、装备要求。线上组队成功不代表场馆允许进入，请提前联系岩馆。</view>
+    </view>
+  </view>
+
+  <view class="rule card">
+    <view class="rule-num">05</view>
+    <view>
+      <view class="rule-title">联系方式审慎</view>
+      <view class="rule-copy">仅在你愿意被对方联系时填写联系方式。组队成功后，对方才能看到。如遇骚扰可立即举报或拉黑。</view>
+    </view>
+  </view>
+
+  <view class="rule card">
+    <view class="rule-num">06</view>
+    <view>
+      <view class="rule-title">紧急情况</view>
+      <view class="rule-copy">现场发生伤情时优先呼叫岩馆工作人员，必要时拨打 120。事后可在小程序内举报相关用户，并告知平台。</view>
+    </view>
+  </view>
+
+  <view class="reminder">
+    攀岩本身具有不可消除的风险。任何 App、平台或证书都不能代替你的判断。
+  </view>
+</view>

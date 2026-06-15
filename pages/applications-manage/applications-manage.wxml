@@ -1,0 +1,59 @@
+<view class="page manage">
+  <view wx:if="{{post}}" class="summary card">
+    <view class="summary-head">
+      <view class="section-eyebrow">MANAGE</view>
+      <view class="status-tag {{post.isFull ? 'full' : 'published'}}">{{post.isFull ? '名额已满' : '收申请中'}}</view>
+    </view>
+    <view class="summary-title">{{post.dateLabel}} · {{post.eventTime}}</view>
+    <view class="summary-gym">{{post.gymName}}</view>
+    <view class="summary-pills">
+      <view class="pill">{{post.modeLabel}}</view>
+      <view class="pill">{{post.climbLabel}}</view>
+      <view class="pill accent">名额 {{post.slot}}</view>
+    </view>
+  </view>
+
+  <view class="section-title applicants-title">申请人</view>
+
+  <view wx:if="{{applications.length}}">
+    <view wx:for="{{applications}}" wx:key="applicationId" class="applicant card">
+      <view class="applicant-head">
+        <view class="avatar-mark">{{item.applicant.avatarText}}</view>
+        <view class="applicant-meta">
+          <view class="nickname">{{item.applicant.nickname}}</view>
+          <view class="muted small">{{item.relative}}</view>
+        </view>
+        <view class="status-tag {{item.statusClass}}">{{item.statusLabel}}</view>
+      </view>
+
+      <view class="applicant-pills">
+        <view class="pill">{{item.applicant.belayLabel}}</view>
+        <view class="pill accent">{{item.applicant.grade}}</view>
+      </view>
+
+      <view wx:if="{{item.message}}" class="applicant-msg">
+        <text class="quote">"</text>
+        <text>{{item.message}}</text>
+      </view>
+
+      <view wx:if="{{item.isPending}}" class="applicant-actions">
+        <button class="subtle-button" bindtap="reject" data-id="{{item.applicationId}}"
+          disabled="{{submittingId === item.applicationId}}">拒绝</button>
+        <button class="primary-button" bindtap="accept" data-id="{{item.applicationId}}"
+          disabled="{{submittingId === item.applicationId || (post && post.isFull)}}">
+          {{submittingId === item.applicationId ? '处理中…' : '接受组队'}}
+        </button>
+      </view>
+
+      <view wx:elif="{{item.isAccepted}}" class="hint accepted">已组队 · 双方可查看联系方式</view>
+      <view wx:elif="{{item.isRejected}}" class="hint rejected">已拒绝该申请</view>
+      <view wx:else class="hint">{{item.statusLabel}}</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty card">
+    <view class="empty-mark">⌖</view>
+    <view class="empty-title">还没有人申请</view>
+    <view class="muted">分享卡片让更多岩友看到你的发布。</view>
+  </view>
+</view>

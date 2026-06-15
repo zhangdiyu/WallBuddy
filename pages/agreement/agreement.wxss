@@ -1,0 +1,33 @@
+.article { padding-top: 18rpx; }
+
+.head { padding: 14rpx 6rpx 26rpx; }
+.head-title { font-size: 50rpx; font-weight: 800; color: #1f2620; }
+.head-sub { margin-top: 12rpx; color: #8a8b84; font-size: 22rpx; letter-spacing: 1rpx; }
+
+.article-card { padding: 30rpx; }
+
+.art-h {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #1f2620;
+  letter-spacing: 0.5rpx;
+}
+
+.art-h:first-child { margin-top: 0; }
+
+.art-p {
+  margin-top: 12rpx;
+  color: #4a4d44;
+  font-size: 24rpx;
+  line-height: 1.85;
+}
+
+.art-foot {
+  margin-top: 36rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx dashed #efeadc;
+  color: #97968d;
+  font-size: 22rpx;
+  text-align: center;
+}

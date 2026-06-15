@@ -3,7 +3,15 @@
     "pages/home/home",
     "pages/publish/publish",
     "pages/profile/profile",
-    "pages/detail/detail"
+    "pages/detail/detail",
+    "pages/applications/applications",
+    "pages/applications-manage/applications-manage",
+    "pages/profile-edit/profile-edit",
+    "pages/report/report",
+    "pages/settings/settings",
+    "pages/agreement/agreement",
+    "pages/privacy/privacy",
+    "pages/safety/safety"
   ],
   "window": {
     "navigationBarTitleText": "岩友",
