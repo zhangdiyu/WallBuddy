@@ -108,3 +108,28 @@
 }
 
 .submit { margin-top: 26rpx; }
+
+.field-group.highlight {
+  background: #fcf8f0;
+  border: 2rpx solid #e8dcc3;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.label-sub {
+  margin-bottom: 14rpx;
+  color: #6b6b5e;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.required {
+  margin-left: 8rpx;
+  color: #c84d29;
+  font-size: 20rpx;
+  font-weight: 800;
+}
+
+.err-tip.soft {
+  color: #b8a05a;
+}

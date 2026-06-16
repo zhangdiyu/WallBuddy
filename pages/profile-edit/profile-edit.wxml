@@ -58,12 +58,13 @@
         bindinput="onDeclarationInput" />
     </view>
 
-    <view class="field-group">
-      <view class="label">联系方式 <text class="optional">仅组队成功后对方可见</text></view>
+    <view class="field-group highlight">
+      <view class="label">联系方式 <text class="required">必填</text></view>
+      <view class="label-sub">组队成功后自动展示给对方，方便互加微信确认细节。</view>
       <input class="text-input" maxlength="60"
-        value="{{form.contactMethod}}" placeholder="微信号 / 手机号 / 邮箱…"
+        value="{{form.contactMethod}}" placeholder="推荐填微信号，组队成功后可一键复制"
         bindinput="onContactInput" />
-      <view class="tip">建议留下你愿意被组队对象联系的方式。组队成功前不会公开。</view>
+      <view wx:if="{{!form.contactMethod}}" class="err-tip soft">建议填写，否则组队后对方无法联系你</view>
     </view>
   </view>
 

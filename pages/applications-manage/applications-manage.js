@@ -11,6 +11,7 @@ Page({
     postId: '',
     post: null,
     applications: [],
+    contacts: {},
     cursor: null,
     hasMore: true,
     loading: false,
@@ -34,9 +35,19 @@ Page({
         appsService.listPostApplications(this.postId, null)
       ])
       const apps = (listRes.applications || []).map(a => this.shape(a))
+
+      // 已组队的拉取对方联系方式
+      const contacts = {}
+      await Promise.all(apps.filter(a => a.isAccepted).map(async a => {
+        try {
+          const c = await appsService.getMatchedContact(a.applicationId)
+          contacts[a.applicationId] = c.counterpart
+        } catch (e) { /* skip */ }
+      }))
       this.setData({
         post: this.shapePost(postRes.post),
         applications: apps,
+        contacts,
         cursor: listRes.nextCursor,
         hasMore: Boolean(listRes.nextCursor)
       })
@@ -86,6 +97,13 @@ Page({
           : '—'
       }
     }
+  },
+
+  copyContact(e) {
+    const id = e.currentTarget.dataset.id
+    const c = this.data.contacts && this.data.contacts[id]
+    if (!c || !c.contactMethod) return
+    wx.setClipboardData({ data: c.contactMethod })
   },
 
   async accept(e) {

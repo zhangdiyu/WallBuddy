@@ -117,3 +117,31 @@
 
 .hint.accepted { background: #dee9df; color: #305a3f; }
 .hint.rejected { background: #f3dfd7; color: #8c4528; }
+.hint.muted { background: #f0ede3; color: #9a9a8a; }
+
+.accepted-contact { margin-top: 18rpx; }
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background: #f7f3e8;
+}
+
+.contact-method {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1f2620;
+}
+
+.copy-link {
+  font-size: 23rpx;
+  font-weight: 700;
+  color: #c84d29;
+  padding: 6rpx 16rpx;
+  border: 2rpx solid #c84d29;
+  border-radius: 20rpx;
+}

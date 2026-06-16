@@ -30,7 +30,8 @@ Page({
     filterDate: '',
     today: todayShanghai(),
     cityCount: 0,
-    showFilters: true
+    showFilters: true,
+    keyword: ''
   },
 
   onLoad() {
@@ -62,7 +63,8 @@ Page({
       climbType: type.value,
       gradeBucket: grade.value,
       mode: this.data.modeValue,
-      eventDate: this.data.filterDate || ''
+      eventDate: this.data.filterDate || '',
+      keyword: this.data.keyword || ''
     }
   },
 
@@ -150,6 +152,16 @@ Page({
 
   toggleFilters() {
     this.setData({ showFilters: !this.data.showFilters })
+  },
+
+  onSearchInput(e) {
+    this.setData({ keyword: e.detail.value })
+    if (this._searchTimer) clearTimeout(this._searchTimer)
+    this._searchTimer = setTimeout(() => this.refresh(), 350)
+  },
+
+  clearSearch() {
+    this.setData({ keyword: '' }, () => this.refresh())
   },
 
   openDetail(e) {

@@ -27,6 +27,48 @@
   line-height: 1.7;
 }
 
+/* === Contact reminder === */
+.contact-reminder {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 22rpx;
+  padding: 24rpx;
+  border: 2rpx solid #f0d6a0;
+  background: #fef9ed;
+}
+
+.reminder-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.reminder-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reminder-title {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #8a5d1c;
+}
+
+.reminder-text {
+  margin-top: 4rpx;
+  color: #9a7e4f;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.reminder-link {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #c84d29;
+  white-space: nowrap;
+}
+
 /* === Mode switch === */
 .mode-switch {
   display: flex;

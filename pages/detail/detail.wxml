@@ -93,29 +93,35 @@
 
   <!-- 底栏 -->
   <view class="action-bar">
-    <button class="secondary-button" open-type="share">转发</button>
+    <button class="share-btn" open-type="share">
+      <text class="share-icon">↗</text>
+    </button>
 
     <!-- 发布者 -->
     <block wx:if="{{post.isOwner}}">
-      <button wx:if="{{post.status === 'published' || post.status === 'full'}}" class="ghost-button manage" bindtap="manageApplications">
-        管理申请 {{post.applicationCount || 0}}
-      </button>
-      <button wx:if="{{post.status === 'published' || post.status === 'full'}}" class="primary-button main" bindtap="cancelPost">取消活动</button>
-      <button wx:elif="{{post.status === 'cancelled' || post.status === 'expired' || post.status === 'rejected'}}" class="primary-button main" bindtap="deletePost">删除发布</button>
+      <block wx:if="{{post.status === 'published' || post.status === 'full'}}">
+        <button class="ghost-button flex-1" bindtap="manageApplications">
+          管理 {{post.applicationCount || 0}}
+        </button>
+        <button class="danger-button flex-1" bindtap="cancelPost">取消活动</button>
+      </block>
+      <block wx:elif="{{post.status === 'cancelled' || post.status === 'expired' || post.status === 'rejected'}}">
+        <button class="danger-button flex-1" bindtap="deletePost">删除发布</button>
+      </block>
     </block>
 
     <!-- 申请人 -->
     <block wx:elif="{{post.viewerApplicationStatus === 'pending'}}">
-      <button class="ghost-button main" bindtap="cancelApply">取消申请</button>
+      <button class="ghost-button flex-1" bindtap="cancelApply">取消申请</button>
     </block>
     <block wx:elif="{{post.viewerApplicationStatus === 'accepted'}}">
-      <button class="primary-button main" disabled>已组队 · {{post.dateLabel}}</button>
+      <button class="primary-button flex-1" disabled>已组队 · {{post.dateLabel}}</button>
     </block>
     <block wx:elif="{{post.status === 'published'}}">
-      <button class="primary-button main" bindtap="openApplyDialog">申请组队</button>
+      <button class="primary-button flex-1" bindtap="openApplyDialog">申请组队</button>
     </block>
     <block wx:else>
-      <button class="primary-button main" disabled>{{statusLabel}}</button>
+      <button class="primary-button flex-1" disabled>{{statusLabel}}</button>
     </block>
   </view>
 

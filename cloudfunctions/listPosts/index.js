@@ -38,16 +38,31 @@ exports.main = async (event) => {
     const filters = event.filters || {}
     const now = new Date()
 
-    const where = {
-      status: 'published',
-      expiresAt: _.gt(now)
-    }
-    if (filters.cityCode && filters.cityCode !== 'all') where.cityCode = filters.cityCode
+    const conditions = [
+      { status: 'published' },
+      { expiresAt: _.gt(now) }
+    ]
+    if (filters.cityCode && filters.cityCode !== 'all') conditions.push({ cityCode: filters.cityCode })
     // climbTypes 是数组字段；查询单值时云数据库会判断元素是否包含
-    if (filters.climbType && filters.climbType !== 'all') where.climbTypes = filters.climbType
-    if (filters.mode === 'paid_belay') where.mode = 'paid_belay'
-    if (filters.mode === 'partner') where.mode = 'partner'
-    if (filters.eventDate) where.eventDate = filters.eventDate
+    if (filters.climbType && filters.climbType !== 'all') conditions.push({ climbTypes: filters.climbType })
+    if (filters.mode === 'paid_belay') conditions.push({ mode: 'paid_belay' })
+    if (filters.mode === 'partner') conditions.push({ mode: 'partner' })
+    if (filters.eventDate) conditions.push({ eventDate: filters.eventDate })
+
+    // 模糊搜索：关键词匹配岩馆、城市、备注、昵称
+    if (filters.keyword) {
+      const kw = filters.keyword.trim()
+      if (kw) {
+        const regex = db.RegExp({ regexp: kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), options: 'i' })
+        conditions.push(_.or([
+          { gymName: regex },
+          { cityName: regex },
+          { note: regex },
+          { 'authorSnapshot.nickname': regex }
+        ]))
+      }
+    }
+
     if (filters.gradeBucket && filters.gradeBucket !== 'all') {
       // 简单的难度桶筛选，按 gradeMin 字符串前缀匹配
       const map = {
@@ -58,11 +73,13 @@ exports.main = async (event) => {
       }
       const bucket = map[filters.gradeBucket]
       if (bucket) {
-        where.gradeMin = _.in(
-          bucket.flatMap(prefix => prefix === '5.10' || prefix === '5.11' || prefix === '5.12'
-            ? [`${prefix}a`, `${prefix}b`, `${prefix}c`, `${prefix}d`, prefix]
-            : [prefix])
-        )
+        conditions.push({
+          gradeMin: _.in(
+            bucket.flatMap(prefix => prefix === '5.10' || prefix === '5.11' || prefix === '5.12'
+              ? [`${prefix}a`, `${prefix}b`, `${prefix}c`, `${prefix}d`, prefix]
+              : [prefix])
+          )
+        })
       }
     }
 
@@ -75,8 +92,10 @@ exports.main = async (event) => {
       blockedOpenIds.add(b.ownerOpenId === openId ? b.blockedOpenId : b.ownerOpenId)
     })
     if (blockedOpenIds.size > 0) {
-      where.ownerOpenId = _.nin(Array.from(blockedOpenIds))
+      conditions.push({ ownerOpenId: _.nin(Array.from(blockedOpenIds)) })
     }
+
+    const where = _.and(conditions)
 
     let q = db.collection('posts').where(where).orderBy('eventAt', 'asc').orderBy('_id', 'asc').limit(PAGE_SIZE)
     // 游标分页：传入上一页最后一条的 eventAt 与 _id

@@ -19,6 +19,15 @@
     </view>
   </view>
 
+  <view wx:if="{{missingContact}}" class="contact-reminder card">
+    <view class="reminder-icon">⚠</view>
+    <view class="reminder-body">
+      <view class="reminder-title">建议先完善个人资料</view>
+      <view class="reminder-text">你的联系方式还是空的，组队成功后对方将无法联系你。</view>
+    </view>
+    <view class="reminder-link" bindtap="goEditProfile">去填写 →</view>
+  </view>
+
   <view class="form-card card">
     <!-- 攀爬类型（可多选） -->
     <view class="field-group">

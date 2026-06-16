@@ -2,30 +2,13 @@
 // 上线前请把 prod 的 envId 替换为生产环境真实值。
 const ENVS = {
   dev: {
-    envId: 'wallbuddy-dev-0',
+    envId: 'cloud1-d2g34cpl6b7ae3b9f',
     label: '开发环境'
-  },
-  trial: {
-    envId: 'wallbuddy-trial-0',
-    label: '体验环境'
-  },
-  prod: {
-    envId: 'wallbuddy-prod-0',
-    label: '生产环境'
   }
 }
 
-// 通过 wx.getAccountInfoSync() 的 envVersion 自动选择，回退到 dev
 function pickEnv() {
-  try {
-    const info = wx.getAccountInfoSync && wx.getAccountInfoSync()
-    const version = info && info.miniProgram && info.miniProgram.envVersion
-    if (version === 'release') return ENVS.prod
-    if (version === 'trial') return ENVS.trial
-    return ENVS.dev
-  } catch (err) {
-    return ENVS.dev
-  }
+  return ENVS.dev
 }
 
 module.exports = {

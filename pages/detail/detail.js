@@ -39,7 +39,7 @@ Page({
         loading: false
       })
       // 已组队的话同时拉取联系方式
-      if (post.viewerApplicationStatus === 'accepted' || post.isOwner === false && false) {
+      if (post.viewerApplicationStatus === 'accepted') {
         this.loadContact()
       }
     } catch (err) {

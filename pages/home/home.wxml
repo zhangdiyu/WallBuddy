@@ -20,6 +20,13 @@
     </view>
   </view>
 
+  <!-- 搜索 -->
+  <view class="search-bar card">
+    <view class="search-icon">⌕</view>
+    <input class="search-input" value="{{keyword}}" placeholder="搜索岩馆、城市、昵称…" bindinput="onSearchInput" confirm-type="search" />
+    <view wx:if="{{keyword}}" class="search-clear" bindtap="clearSearch">✕</view>
+  </view>
+
   <!-- Mode 切换：找搭子 / 收费保护 -->
   <view class="mode-tabs">
     <view

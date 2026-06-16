@@ -100,6 +100,40 @@
   backdrop-filter: blur(8rpx);
 }
 
+/* === Search bar === */
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+  padding: 12rpx 22rpx;
+}
+
+.search-icon {
+  color: #a8a69e;
+  font-size: 34rpx;
+  margin-right: 14rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 26rpx;
+  color: #1f2620;
+}
+
+.search-clear {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8e4d8;
+  color: #6c6e66;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
 /* === Mode tabs === */
 .mode-tabs {
   display: flex;

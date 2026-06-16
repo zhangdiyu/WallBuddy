@@ -45,7 +45,14 @@
         </button>
       </view>
 
-      <view wx:elif="{{item.isAccepted}}" class="hint accepted">已组队 · 双方可查看联系方式</view>
+      <view wx:elif="{{item.isAccepted}}" class="accepted-contact">
+        <view class="hint accepted">已组队 · 双方可查看联系方式</view>
+        <view wx:if="{{contacts[item.applicationId] && contacts[item.applicationId].contactMethod}}" class="contact-row" bindtap="copyContact" data-id="{{item.applicationId}}">
+          <text class="contact-method">{{contacts[item.applicationId].contactMethod}}</text>
+          <view class="copy-link">复制</view>
+        </view>
+        <view wx:else class="hint muted">对方未填写联系方式</view>
+      </view>
       <view wx:elif="{{item.isRejected}}" class="hint rejected">已拒绝该申请</view>
       <view wx:else class="hint">{{item.statusLabel}}</view>
     </view>

@@ -1,7 +1,20 @@
 {
   "description": "WallBuddy 岩友微信小程序",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "cloudfunctions"
+      },
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "folder",
+        "value": "database"
+      }
+    ],
     "include": []
   },
   "setting": {
@@ -30,9 +43,11 @@
     }
   },
   "compileType": "miniprogram",
-  "appid": "touristappid",
+  "appid": "wx83635421b7b6b30d",
   "projectname": "WallBuddy",
   "miniprogramRoot": "./",
   "simulatorPluginLibVersion": {},
-  "editorSetting": {}
+  "editorSetting": {},
+  "cloudfunctionRoot": "cloudfunctions/",
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }

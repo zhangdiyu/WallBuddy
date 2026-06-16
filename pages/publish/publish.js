@@ -5,6 +5,26 @@ const { todayShanghai } = require('../../utils/time')
 const { validatePostForm } = require('../../utils/validators')
 
 Page({
+  onLoad() {
+    this.checkProfile()
+  },
+
+  checkProfile() {
+    const app = getApp()
+    const user = app.globalData.user
+    if (user && !user.contactMethod) {
+      this.setData({ missingContact: true })
+    } else if (!user) {
+      app.onUserLoaded((u) => {
+        if (!u.contactMethod) this.setData({ missingContact: true })
+      })
+    }
+  },
+
+  goEditProfile() {
+    wx.navigateTo({ url: '/pages/profile-edit/profile-edit' })
+  },
+
   data: {
     today: todayShanghai(),
     cities: CITIES,
@@ -20,6 +40,7 @@ Page({
     submitting: false,
     canSubmit: false,
     agreed: false,
+    missingContact: false,
     errors: {},
     // 与 form.climbTypes 同步的字典：{ top_rope: true, lead: false }
     // WXML 不支持 Array.indexOf()，用字典取值显示选中态
